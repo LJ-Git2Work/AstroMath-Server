@@ -1,7 +1,15 @@
 using gRPC_Server.Services;
 using Microsoft.AspNetCore.Server.Kestrel.Core;
+using System.IO.Pipes;
 
 var builder = WebApplication.CreateBuilder(args);
+builder.WebHost.ConfigureKestrel(options =>
+{
+	options.ListenNamedPipe("astroMathPipe", listenOptions =>
+	{
+		listenOptions.Protocols = HttpProtocols.Http2;
+	});
+});
 
 // Add services to the container.
 builder.Services.AddGrpc();
