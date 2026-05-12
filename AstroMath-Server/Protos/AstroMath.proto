@@ -1,0 +1,26 @@
+syntax = "proto3";
+
+option csharp_namespace = "gRPC_Server";
+
+package AstroMath;
+
+service Calculate {
+  
+  rpc StarVelocity (CalculationRequest2) returns (CalculationResult);
+  rpc StarDistance (CalculationRequest) returns (CalculationResult);
+  rpc CelsiusToKelvin (CalculationRequest) returns (CalculationResult);
+  rpc EventHorizon (CalculationRequest) returns (CalculationResult);
+}
+
+message CalculationRequest {
+  double value = 1;
+}
+
+message CalculationRequest2 {
+  double value1 = 1;
+  double value2 = 2;
+}
+
+message CalculationResult {
+  double result = 1;
+}
